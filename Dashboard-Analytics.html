@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard Analytics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0a0c;
+    --bg-panel:#141416;
+    --line:#28282c;
+    --text:#f3f2ed;
+    --text-dim:#8c8b93;
+    --accent-data:#57e3c9;
+    --accent-design:#f2a649;
+  }
+  *{ box-sizing:border-box; }
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:'Inter',sans-serif; -webkit-font-smoothing:antialiased;
+  }
+  a{ color:inherit; text-decoration:none; }
+  :focus-visible{ outline:2px solid var(--accent-data); outline-offset:3px; }
+  .mono{ font-family:'JetBrains Mono',monospace; }
+  .wrap{ max-width:900px; margin:0 auto; padding:0 32px; }
+
+  header{
+    border-bottom:1px solid var(--line);
+  }
+  nav.wrap{
+    display:flex; align-items:center; justify-content:space-between; height:74px;
+  }
+  .back{
+    font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:0.08em;
+    text-transform:uppercase; color:var(--text-dim); display:flex; align-items:center; gap:8px;
+    transition:color .2s ease;
+  }
+  .back:hover{ color:var(--accent-data); }
+  .logo{
+    width:38px; height:38px; border:1px solid var(--line);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:14px; color:var(--accent-data);
+  }
+
+  main{
+    padding:100px 0 140px;
+  }
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:0.14em;
+    text-transform:uppercase; color:var(--accent-design);
+    display:flex; align-items:center; gap:10px; margin-bottom:22px;
+  }
+  .eyebrow::before{ content:""; width:22px; height:1px; background:var(--accent-design); }
+
+  h1{
+    font-family:'Space Grotesk',sans-serif; font-weight:700;
+    font-size:clamp(44px,7vw,80px); margin:0 0 20px; letter-spacing:-0.01em;
+  }
+
+  .status-box{
+    border:1px solid var(--line); background:var(--bg-panel);
+    padding:32px; margin-top:36px; max-width:56ch;
+  }
+  .status-box .tag-line{
+    font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--accent-data);
+    letter-spacing:0.08em; margin-bottom:14px; display:block;
+  }
+  .status-box p{
+    font-size:15px; line-height:1.75; color:var(--text-dim); margin:0;
+  }
+
+  /* image blocks — full width, no max-width cap like status-box has */
+  .img-box{
+    border:1px solid var(--line); background:var(--bg-panel);
+    margin-top:24px; padding:0; overflow:hidden; max-width:none;
+  }
+  .img-box a{ display:block; }
+  .img-box img{ width:100%; display:block; }
+  .img-box a:hover img{ opacity:0.9; }
+
+  /* placeholder shown until a real Rapido image is uploaded */
+  .img-placeholder{
+    width:100%; aspect-ratio:16/9;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:10px;
+    background:
+      repeating-linear-gradient(45deg, #16161a, #16161a 12px, #1b1b1f 12px, #1b1b1f 24px);
+    color:var(--text-dim);
+  }
+  .img-placeholder .ph-icon{
+    font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--accent-data);
+    letter-spacing:0.08em;
+  }
+  .img-placeholder .ph-label{
+    font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.05em;
+  }
+
+  footer{
+    padding:26px 0; text-align:center; border-top:1px solid var(--line);
+    font-family:'JetBrains Mono',monospace; font-size:11px; color:#5a595f;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <a class="back" href="index.html">← Back to portfolio</a>
+    <div class="logo">SD</div>
+  </nav>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="eyebrow">Project 03</div>
+    <div class="img-box" style="aspect-ratio:auto; height:80vh;">
+      <h3>Dashboard Analytics </h3>
+      <span class="ph-label">HR Analytics <br> To determine the result of employee attrition through employee details such as age, salary, gender, role, tenure & departments.</span>
+      <div class="img-placeholder">
+        <iframe src="images/HR-Analytics-dashboard.pdf" width="100%" height="100%" style="border:none; display:block;"></iframe>
+    </div>
+  </div>
+  </div>
+</main>
+
+<footer>© 2026 SANJAY — BUILT WITH INTENT.</footer>
+
+</body>
+</html>

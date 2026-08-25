@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sanjay — Data Analyst &amp; Visual Designer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0a0c;
+    --bg-panel:#141416;
+    --bg-panel-2:#1b1b1e;
+    --line:#28282c;
+    --text:#f3f2ed;
+    --text-dim:#8c8b93;
+    --accent-data:#57e3c9;
+    --accent-design:#f2a649;
+    --maxw:1180px;
+  }
+
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{ background:var(--accent-data); color:#0a0a0c; }
+
+  a{ color:inherit; text-decoration:none; }
+  img{ max-width:100%; display:block; }
+
+  .mono{ font-family:'JetBrains Mono',monospace; }
+  .wrap{ max-width:var(--maxw); margin:0 auto; padding:0 32px; }
+
+  :focus-visible{
+    outline:2px solid var(--accent-data);
+    outline-offset:3px;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:0.001ms !important; transition-duration:0.001ms !important; }
+    html{ scroll-behavior:auto; }
+  }
+
+  /* ---------- NAV ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(10,10,12,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav.wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    height:74px;
+  }
+  .logo{
+    width:38px; height:38px;
+    border:1px solid var(--line);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:14px;
+    color:var(--accent-data);
+  }
+  .navlinks{ display:flex; gap:36px; }
+  .navlinks a{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px; letter-spacing:0.08em; text-transform:uppercase;
+    color:var(--text-dim);
+    transition:color .2s ease;
+  }
+  .navlinks a:hover{ color:var(--text); }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:100px 0 96px;
+    border-bottom:1px solid var(--line);
+  }
+  .hero .wrap{
+    display:grid;
+    grid-template-columns:1.15fr 0.85fr;
+    gap:64px;
+    align-items:center;
+  }
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px; letter-spacing:0.14em; text-transform:uppercase;
+    color:var(--accent-design);
+    display:flex; align-items:center; gap:10px;
+    margin-bottom:22px;
+  }
+  .eyebrow::before{
+    content:""; width:22px; height:1px; background:var(--accent-design);
+  }
+  .hero h1{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;
+    font-size:clamp(48px,7vw,86px);
+    line-height:0.98;
+    margin:0 0 6px;
+    letter-spacing:-0.01em;
+  }
+  .hero .role{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:clamp(17px,2vw,22px);
+    color:var(--text-dim);
+    margin:0 0 28px;
+    font-weight:500;
+  }
+  .hero .role span{ color:var(--accent-data); }
+  .hero p.bio{
+    font-size:16px; line-height:1.75; color:#c9c8c2;
+    max-width:52ch; margin:0 0 34px;
+  }
+
+  .skills{ display:flex; flex-direction:column; gap:16px; }
+  .skill-row{ display:flex; flex-wrap:wrap; gap:8px; align-items:baseline; }
+  .skill-row .label{
+    font-family:'JetBrains Mono',monospace; font-size:11px;
+    color:var(--text-dim); letter-spacing:0.06em; text-transform:uppercase;
+    width:100px; flex:0 0 auto;
+  }
+  .tag{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11.5px;
+    padding:5px 10px;
+    border:1px solid var(--line);
+    color:#dad9d4;
+    background:var(--bg-panel);
+  }
+
+  /* profile frame */
+  .frame{
+    position:relative;
+    border:1px solid var(--line);
+    background:var(--bg-panel);
+    aspect-ratio:4/5;
+    overflow:hidden;
+  }
+  .frame .avatar{
+    width:100%; height:100%;
+    display:flex; align-items:center; justify-content:center;
+    background:
+      radial-gradient(circle at 30% 20%, rgba(87,227,201,0.10), transparent 55%),
+      radial-gradient(circle at 80% 85%, rgba(242,166,73,0.10), transparent 55%),
+      linear-gradient(180deg,#151517,#0e0e10);
+  }
+  .frame .avatar .initials{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;
+    font-size:96px;
+    color:var(--text-dim);
+    opacity:0.5;
+  }
+  .frame .avatar img{
+    width:100%; height:100%; object-fit:cover;
+  }
+  .tick{
+    position:absolute; width:14px; height:14px;
+    border-color:var(--accent-data); opacity:0.7;
+  }
+  .tick.tl{ top:12px; left:12px; border-top:1px solid; border-left:1px solid; }
+  .tick.tr{ top:12px; right:12px; border-top:1px solid; border-right:1px solid; }
+  .tick.bl{ bottom:12px; left:12px; border-bottom:1px solid; border-left:1px solid; }
+  .tick.br{ bottom:12px; right:12px; border-bottom:1px solid; border-right:1px solid; }
+  .frame-caption{
+    position:absolute; left:12px; bottom:12px;
+    font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--text-dim);
+    letter-spacing:0.06em;
+  }
+  .frame-caption.top{ top:12px; bottom:auto; left:34px; }
+
+  /* ---------- SECTION HEADS ---------- */
+  section{ padding:96px 0; border-bottom:1px solid var(--line); }
+  .sec-head{ margin-bottom:48px; }
+  .sec-head .eyebrow{ margin-bottom:14px; }
+  .sec-head h2{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:clamp(30px,4vw,44px);
+    font-weight:600; margin:0;
+    letter-spacing:-0.01em;
+  }
+
+  /* ---------- WORK / FILMSTRIP ---------- */
+  .filmstrip{
+    display:flex; gap:14px; overflow-x:auto;
+    padding-bottom:18px; margin-bottom:6px;
+    scrollbar-width:thin;
+  }
+  .filmstrip::-webkit-scrollbar{ height:5px; }
+  .filmstrip::-webkit-scrollbar-thumb{ background:var(--line); }
+
+  .frame-thumb{
+    flex:0 0 auto; width:190px;
+    border:1px solid var(--line);
+    background:var(--bg-panel);
+    cursor:pointer;
+    transition:border-color .2s ease, transform .2s ease;
+  }
+  .frame-thumb:hover, .frame-thumb.active{
+    border-color:var(--accent-data);
+  }
+  .frame-thumb .thumb-img{
+    width:100%; aspect-ratio:4/5; overflow:hidden; background:#000;
+  }
+  .frame-thumb .thumb-img img{
+    width:100%; height:100%; object-fit:cover;
+    filter:grayscale(65%) contrast(1.05);
+    transition:filter .3s ease;
+  }
+  .frame-thumb:hover .thumb-img img,
+  .frame-thumb.active .thumb-img img{ filter:grayscale(0%) contrast(1.0); }
+  .thumb-meta{
+    padding:9px 10px;
+    display:flex; justify-content:space-between; align-items:center;
+    font-family:'JetBrains Mono',monospace; font-size:10.5px;
+    color:var(--text-dim);
+  }
+  .thumb-meta .fnum{ color:var(--accent-design); }
+
+  .viewer{
+    border:1px solid var(--line);
+    background:var(--bg-panel);
+    display:grid;
+    grid-template-columns:1.3fr 1fr;
+    min-height:380px;
+  }
+  .viewer .viewer-img{ overflow:hidden; background:#000; }
+  .viewer .viewer-img img{
+    width:100%; height:100%; object-fit:cover; display:block;
+    min-height:320px;
+  }
+  .viewer-info{
+    padding:36px; display:flex; flex-direction:column; justify-content:center;
+    border-left:1px solid var(--line);
+  }
+  .viewer-info .fnum{
+    font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--accent-design);
+    margin-bottom:14px; letter-spacing:0.08em;
+  }
+  .viewer-info h3{
+    font-family:'Space Grotesk',sans-serif; font-size:26px; margin:0 0 12px;
+    font-weight:600; line-height:1.2;
+  }
+  .viewer-info p{
+    font-size:14.5px; line-height:1.7; color:var(--text-dim); margin:0 0 18px;
+    max-width:36ch;
+  }
+  .viewer-info .meta-line{
+    font-family:'JetBrains Mono',monospace; font-size:11px; color:#6f6e76;
+    display:flex; gap:18px; flex-wrap:wrap;
+  }
+
+  @media (max-width:760px){
+    .viewer{ grid-template-columns:1fr; }
+    .viewer-info{ border-left:none; border-top:1px solid var(--line); }
+  }
+
+  /* ---------- PROJECTS ---------- */
+  .proj-list{ border-top:1px solid var(--line); }
+  .proj-row{
+    display:flex; align-items:center; gap:28px;
+    padding:34px 4px;
+    border-bottom:1px solid var(--line);
+    transition:padding-left .25s ease, background .25s ease;
+  }
+  .proj-row:hover{ padding-left:16px; background:var(--bg-panel); }
+  .proj-index{
+    font-family:'JetBrains Mono',monospace; color:var(--text-dim); font-size:13px;
+    width:36px; flex:0 0 auto;
+  }
+  .proj-name{
+    font-family:'Space Grotesk',sans-serif; font-weight:600;
+    font-size:clamp(26px,4vw,40px);
+    flex:1;
+  }
+  .proj-tags{
+    display:flex; gap:8px; flex:0 0 auto;
+  }
+  .proj-tags .tag{ font-size:10.5px; padding:4px 9px; }
+  .proj-arrow{
+    font-family:'JetBrains Mono',monospace; color:var(--accent-data);
+    font-size:20px; flex:0 0 auto;
+    transform:translateX(0); transition:transform .25s ease;
+  }
+  .proj-row:hover .proj-arrow{ transform:translateX(6px); }
+
+  /* ---------- CONTACT ---------- */
+  .contact{ border-bottom:none; }
+  .contact-grid{
+    display:grid; grid-template-columns:1fr 1fr; gap:56px;
+    margin-top:12px;
+  }
+  .contact h2.big{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:clamp(32px,5vw,54px); font-weight:600; line-height:1.1;
+    margin:0 0 20px; max-width:12ch;
+  }
+  .contact-copy{ color:var(--text-dim); font-size:15px; line-height:1.7; max-width:42ch; }
+
+  .box{
+    border:1px solid var(--line); background:var(--bg-panel); padding:30px;
+  }
+  .box .box-label{
+    font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--accent-data);
+    letter-spacing:0.08em; margin-bottom:20px; display:block;
+  }
+  .field{ margin-bottom:16px; }
+  .field label{
+    display:block; font-family:'JetBrains Mono',monospace; font-size:10.5px;
+    color:var(--text-dim); margin-bottom:6px; letter-spacing:0.05em; text-transform:uppercase;
+  }
+  .field input, .field textarea{
+    width:100%; background:var(--bg); border:1px solid var(--line);
+    color:var(--text); padding:11px 12px; font-family:'Inter',sans-serif; font-size:14px;
+    resize:vertical;
+  }
+  .field textarea{ min-height:96px; }
+  .field input:focus, .field textarea:focus{ border-color:var(--accent-data); outline:none; }
+  .send-btn{
+    font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:0.08em;
+    text-transform:uppercase; background:var(--accent-data); color:#0a0a0c;
+    border:none; padding:13px 22px; cursor:pointer; width:100%;
+    transition:opacity .2s ease;
+  }
+  .send-btn:hover{ opacity:0.85; }
+
+  .socials{ display:flex; flex-direction:column; gap:0; margin-top:22px; }
+  .social-link{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:16px 0; border-top:1px solid var(--line);
+    font-family:'Space Grotesk',sans-serif; font-size:16px; font-weight:500;
+  }
+  .social-link:last-child{ border-bottom:1px solid var(--line); }
+  .social-link span.arrow{ font-family:'JetBrains Mono',monospace; color:var(--accent-design); }
+  .social-link:hover{ color:var(--accent-data); }
+
+  footer{
+    padding:26px 0; text-align:center;
+    font-family:'JetBrains Mono',monospace; font-size:11px; color:#5a595f;
+  }
+
+  @media (max-width:820px){
+    .hero .wrap{ grid-template-columns:1fr; }
+    .hero{ padding:64px 0; }
+    .contact-grid{ grid-template-columns:1fr; }
+    .navlinks{ gap:20px; }
+    section{ padding:64px 0; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <div class="logo">SD</div>
+    <div class="navlinks">
+      <a href="#work">Work</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero" style="border-bottom:1px solid var(--line);">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Portfolio — 2026</div>
+      <h1>SANJAY</h1>
+      <p class="role">Data Analyst <span>&amp;</span> Visual Designer</p>
+      <p class="bio">Results-oriented professional with a Bachelor of Computer Application. I bridge the gap between creative design and technical data analysis, utilising Python, SQL, and Power BI to turn campaign engagement into actionable reports. Experienced in applying Agile and SDLC methodologies to project workflows, with a passion for building functional, user-centric applications and automating data-driven insights.</p>
+
+      <div class="skills">
+        <div class="skill-row">
+          <span class="label">Analytics</span>
+          <span class="tag">SQL</span><span class="tag">Python</span><span class="tag">Power BI</span><span class="tag">Tableau</span><span class="tag">Excel</span>
+        </div>
+        <div class="skill-row">
+          <span class="label">Gen AI</span>
+          <span class="tag">Prompt Engineering</span><span class="tag">LLM Code Optimisation</span><span class="tag">Automated Labeling</span>
+        </div>
+        <div class="skill-row">
+          <span class="label">Web Dev</span>
+          <span class="tag">Django</span><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span>
+        </div>
+        <div class="skill-row">
+          <span class="label">Tools</span>
+          <span class="tag">InDesign</span><span class="tag">Photoshop</span><span class="tag">Mailchimp</span><span class="tag">Dotdigital</span><span class="tag">WIX</span>
+        </div>
+        <div class="skill-row">
+          <span class="label">Ways of work</span>
+          <span class="tag">Agile</span><span class="tag">SDLC</span><span class="tag">Google Flow</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="frame">
+      <div class="frame-caption top mono">PROFILE // 01</div>
+      <img src="images/sanjay.png" alt="Sanjay">
+      </div>
+      <div class="tick tl"></div><div class="tick tr"></div>
+      <div class="tick bl"></div><div class="tick br"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WORK / CAROUSEL ================= -->
+<section id="work">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Selected Work</div>
+      <h2>Contact Sheet</h2>
+    </div>
+
+    <div class="filmstrip" id="filmstrip">
+      <div class="frame-thumb active" data-index="0">
+        <div class="thumb-img"><img src="images/tiger.jpeg" alt="Wildlife Nature magazine cover — Mighty Tiger"></div>
+        <div class="thumb-meta"><span class="fnum">F01</span><span>Editorial</span></div>
+      </div>
+      <div class="frame-thumb" data-index="1">
+        <div class="thumb-img"><img src="images/lion-deer.jpeg" alt="The Night When Rules Changed — composite"></div>
+        <div class="thumb-meta"><span class="fnum">F02</span><span>Composite</span></div>
+      </div>
+      <div class="frame-thumb" data-index="2">
+        <div class="thumb-img"><img src="images/goa-church.jpeg" alt="Journey to Remember — Goa travel poster"></div>
+        <div class="thumb-meta"><span class="fnum">F03</span><span>Travel</span></div>
+      </div>
+      <div class="frame-thumb" data-index="3">
+        <div class="thumb-img"><img src="images/cloud-portrait.jpeg" alt="Double exposure cloud portrait"></div>
+        <div class="thumb-meta"><span class="fnum">F04</span><span>Portrait</span></div>
+      </div>
+      <div class="frame-thumb" data-index="4">
+        <div class="thumb-img"><img src="images/sloth.jpeg" alt="Wild Life magazine spread — Sloth"></div>
+        <div class="thumb-meta"><span class="fnum">F05</span><span>Editorial</span></div>
+      </div>
+    </div>
+
+    <div class="viewer">
+      <div class="viewer-img"><img id="viewerImg" src="images/tiger.jpeg" alt="Selected work — enlarged view"></div>
+      <div class="viewer-info">
+        <div class="fnum mono" id="viewerFnum">FRAME 01 / 05</div>
+        <h3 id="viewerTitle">Mighty Tiger</h3>
+        <p id="viewerDesc">Wildlife magazine cover design — typographic layout built around a single dominant subject, composited and colour-graded in Photoshop.</p>
+        <div class="meta-line">
+          <span id="viewerCat">CATEGORY: EDITORIAL</span>
+          <span>TOOL: PHOTOSHOP</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROJECTS ================= -->
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Projects</div>
+      <h2>Case Studies</h2>
+    </div>
+
+    <div class="proj-list">
+      <a class="proj-row" href="rapido.html">
+        <span class="proj-index mono">01</span>
+        <span class="proj-name">Rapido</span>
+        <span class="proj-tags">
+          <span class="tag">Marketing</span>
+          <span class="tag">Graphic</span>
+          <span class="tag">Emailer</span>
+        </span>
+        <span class="proj-arrow">→</span>
+      </a>
+      <a class="proj-row" href="youtube.html">
+        <span class="proj-index mono">02</span>
+        <span class="proj-name">Youtube</span>
+        <span class="proj-tags">
+          <span class="tag">Flow Ai</span>
+          <span class="tag">Canva</span>
+          <span class="tag">Prompting</span>
+        </span>
+        <span class="proj-arrow">→</span>
+      </a>
+      <a class="proj-row" href="Dashboard-Analytics.html">
+        <span class="proj-index mono">03</span>
+        <span class="proj-name">Dashboard</span>
+        <span class="proj-tags">
+          <span class="tag">Visualisation</span>
+          <span class="tag">Excel</span>
+          <span class="tag">Power BI</span>
+        </span>
+        <span class="proj-arrow">→</span>
+      </a>
+      <!-- Add further <a class="proj-row" href="project-file.html"> rows here as new case studies are written -->
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Get in touch</div>
+    </div>
+    <div class="contact-grid">
+      <div>
+        <h2 class="big">Let's talk data &amp; design.</h2>
+        <p class="contact-copy">Open to opportunities in analytics, dashboarding, and design-led web projects. Send a note or find me on the platforms below.</p>
+
+        <div class="socials">
+          <a class="social-link" href="https://www.linkedin.com/in/sanjay-doddamani" ><span>LinkedIn</span><span class="arrow">↗</span></a>
+          <a class="social-link" href="https://github.com/program-SAN" ><span>GitHub</span><span class="arrow">↗</span></a>
+          <a class="social-link" href="mailto:doddamanisanjay02@gamil.com"><span>Email</span><span class="arrow">↗</span></a>
+        </div>
+      </div>
+
+      <div class="box">
+        <span class="box-label mono">SEND A MESSAGE</span>
+        <form action="mailto:doddamanisanjay02@gmail.com" method="post" enctype="text/plain">
+          <div class="field">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" required>
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required>
+          </div>
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" required></textarea>
+          </div>
+          <button class="send-btn" type="submit">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 SANJAY — BUILT WITH INTENT.</footer>
+
+<script>
+  const works = [
+    { img:"images/tiger.jpeg", title:"Mighty Tiger", desc:"Wildlife magazine cover design — typographic layout built around a single dominant subject, composited and colour-graded in Photoshop.", cat:"EDITORIAL" },
+    { img:"images/lion-deer.jpeg", title:"The Night When Rules Changed", desc:"Surreal composite blending two subjects and a glow-lit forest scene to build a single narrative frame.", cat:"COMPOSITE" },
+    { img:"images/goa-church.jpeg", title:"Journey to Remember — Goa", desc:"Travel poster layout pairing heritage architecture with warm colour grading and script typography.", cat:"TRAVEL" },
+    { img:"images/cloud-portrait.jpeg", title:"Cloud Portrait", desc:"Double-exposure portrait merging a profile silhouette with cloud texture for a monochrome, dreamlike effect.", cat:"PORTRAIT" },
+    { img:"images/sloth.jpeg", title:"Wild Life — Sloth", desc:"Nature magazine spread combining bold display type with an editorial caption block.", cat:"EDITORIAL" }
+  ];
+
+  const thumbs = document.querySelectorAll('.frame-thumb');
+  const viewerImg = document.getElementById('viewerImg');
+  const viewerTitle = document.getElementById('viewerTitle');
+  const viewerDesc = document.getElementById('viewerDesc');
+  const viewerFnum = document.getElementById('viewerFnum');
+  const viewerCat = document.getElementById('viewerCat');
+
+  thumbs.forEach(thumb => {
+    thumb.addEventListener('click', () => {
+      thumbs.forEach(t => t.classList.remove('active'));
+      thumb.classList.add('active');
+      const i = parseInt(thumb.dataset.index, 10);
+      const w = works[i];
+      viewerImg.src = w.img;
+      viewerImg.alt = w.title;
+      viewerTitle.textContent = w.title;
+      viewerDesc.textContent = w.desc;
+      viewerFnum.textContent = `FRAME ${String(i+1).padStart(2,'0')} / 05`;
+      viewerCat.textContent = `CATEGORY: ${w.cat}`;
+      document.querySelector('.viewer').scrollIntoView({behavior:'smooth', block:'nearest'});
+    });
+  });
+</script>
+
+</body>
+</html>
